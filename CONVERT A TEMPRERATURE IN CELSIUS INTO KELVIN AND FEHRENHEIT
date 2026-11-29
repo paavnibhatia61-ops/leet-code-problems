@@ -1,0 +1,16 @@
+#include <stdio.h>
+int main()
+{
+    float c, k, f;
+
+    printf("Enter Celsius: ");
+    scanf("%f", &c);
+
+    k = c + 273;
+    f = (c * 9 / 5) + 32;
+
+    printf("Kelvin = %f\n", k);
+    printf("Fahrenheit = %f\n", f);
+
+    return 0;
+}
