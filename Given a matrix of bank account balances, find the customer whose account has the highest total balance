@@ -1,0 +1,38 @@
+
+#include <stdio.h>
+
+int main()
+{
+    int a[3][2], i, j;
+    int sum, max = 0, customer = 0;
+
+    printf("Enter balances of 3 customers:\n");
+
+    for(i = 0; i < 3; i++)
+    {
+        for(j = 0; j < 2; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    for(i = 0; i < 3; i++)
+    {
+        sum = 0;
+
+        for(j = 0; j < 2; j++)
+        {
+            sum = sum + a[i][j];
+        }
+
+        if(sum > max)
+        {
+            max = sum;
+            customer = i + 1;
+        }
+    }
+
+    printf("Highest balance is of customer %d", customer);
+
+    return 0;
+}
