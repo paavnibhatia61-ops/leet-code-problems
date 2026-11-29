@@ -1,0 +1,50 @@
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char a[100];
+    int i, j, flag = 1;
+
+    printf("Enter a sentence:\n");
+    fgets(a, 100, stdin);
+
+    i = 0;
+    j = strlen(a) - 1;
+
+    while(i < j)
+    {
+        if(!isalnum(a[i]))
+        {
+            i++;
+        }
+        else if(!isalnum(a[j]))
+        {
+            j--;
+        }
+        else
+        {
+            if(tolower(a[i]) != tolower(a[j]))
+            {
+                flag = 0;
+                break;
+            }
+
+            i++;
+            j--;
+        }
+    }
+
+    if(flag == 1)
+    {
+        printf("Palindrome");
+    }
+    else
+    {
+        printf("Not Palindrome");
+    }
+
+    return 0;
+}
