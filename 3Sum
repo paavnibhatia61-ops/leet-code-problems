@@ -1,0 +1,71 @@
+
+#include <stdio.h>
+
+int main()
+{
+    int a[100], n, i, j, k, temp;
+    int left, right, sum;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter numbers:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    // Sorting the array
+    for(i = 0; i < n - 1; i++)
+    {
+        for(j = i + 1; j < n; j++)
+        {
+            if(a[i] > a[j])
+            {
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+
+    // Finding triplets
+    for(i = 0; i < n - 2; i++)
+    {
+        if(i > 0 && a[i] == a[i - 1])
+            continue;
+
+        left = i + 1;
+        right = n - 1;
+
+        while(left < right)
+        {
+            sum = a[i] + a[left] + a[right];
+
+            if(sum == 0)
+            {
+                printf("%d %d %d\n", a[i], a[left], a[right]);
+
+                left++;
+                right--;
+
+                while(left < right && a[left] == a[left - 1])
+                    left++;
+
+                while(left < right && a[right] == a[right + 1])
+                    right--;
+            }
+            else if(sum < 0)
+            {
+                left++;
+            }
+            else
+            {
+                right--;
+            }
+        }
+    }
+
+    return 0;
+}
